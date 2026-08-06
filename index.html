@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест предсказаний</title>
+</head>
+<body>
+    <!-- Чтобы мы знали, что страница загрузилась: -->
+    <p>Загрузка данных...</p>
+
+    <!-- Здесь вставляем ваш JS скрипт прямо в HTML -->
+    <script>
+        // Проверяем, что возвращает generateTestPredictions()
+        // (Важно: функция generateTestPredictions должна быть определена в коде выше или в другом файле, который загружается до этого)
+        generateTestPredictions().then(data => {
+            // Вместо console.log пишем данные прямо на страницу
+            document.body.innerHTML = '<h3>РЕЗУЛЬТАТЫ ПРОВЕРКИ:</h3>' +
+                                      '<p>ПЕРВЫЙ МАТЧ: ' + JSON.stringify(data[0]) + '</p>' +
+                                      '<p>ВСЕГО МАТЧЕЙ: ' + data.length + '</p>';
+        }).catch(error => {
+            // Если произошла ошибка, выведем её на экран
+            document.body.innerHTML = '<h3 style="color:red;">ОШИБКА:</h3><p>' + error + '</p>';
+        });
+    </script>
+</body>
+</html>
